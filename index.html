@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kristel’s Sweet Creations</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#fff0f5;
+}
+
+/* NAVIGATION */
+nav{
+    background:#f4b6c2;
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+nav a{
+    color:white;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:18px;
+}
+nav a:hover{text-decoration:underline;}
+
+/* PAGE SECTIONS */
+.page{
+    display:none;
+    min-height:100vh;
+    padding:40px 0;
+}
+#home{display:block;}
+
+/* BACKGROUND PLACEHOLDER – ikaw ra mo insert sa images */
+#home{background:url('bg-home.jpg') center/cover no-repeat;}
+#products{background:url('bg-products.jpg') center/cover no-repeat;}
+#cart{background:url('bg-cart.jpg') center/cover no-repeat;}
+#about{background:url('bg-about.jpg') center/cover no-repeat;}
+#order{background:url('bg-order.jpg') center/cover no-repeat;}
+#contact{background:url('bg-contact.jpg') center/cover no-repeat;}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+/* CONTENT BOX */
+.box{
+    background:rgba(255,255,255,0.95);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    margin-top:30px;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:70px 20px;
+    background:linear-gradient(to right,#fbc2eb,#a6c1ee);
+    color:white;
+    border-radius:25px;
+}
+.hero h1{font-size:42px;}
+.hero p{font-size:18px;margin-top:15px;}
+
+/* PRODUCTS GRID */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+.product{
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+    border:1px solid #f4b6c2;
+}
+.product img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* BUTTON */
+button{
+    background:#f472b6;
+    border:none;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+}
+button:hover{background:#d63384;}
+
+/* CART */
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+/* FORM */
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+</style>
+
+<script>
+let cart=[];
+
+function showPage(p){
+    document.querySelectorAll('.page').forEach(page=>page.style.display='none');
+    document.getElementById(p).style.display='block';
+}
+
+function addToCart(name,price){
+    cart.push({name,price});
+    alert(name+" added to cart");
+    updateCart();
+}
+
+function updateCart(){
+    let list=document.getElementById("cartList");
+    let total=0;
+    list.innerHTML="";
+    cart.forEach(item=>{
+        total+=item.price;
+        list.innerHTML+=`
+        <div class="cart-item">
+        <span>${item.name}</span>
+        <span>₱${item.price}</span>
+        </div>`;
+    });
+    document.getElementById("total").innerText="Total: ₱"+total;
+}
+</script>
+</head>
+
+<body>
+
+<nav>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('products')">Products</a>
+<a onclick="showPage('cart')">Cart</a>
+<a onclick="showPage('about')">About</a>
+<a onclick="showPage('order')">Order</a>
+<a onclick="showPage('contact')">Contact</a>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page">
+<div class="container">
+<div class="hero">
+<h1>Slice Cakes by Kristel</h1>
+<p>Delicious slice cakes made with love . Perfect for every celebration!</p>
+</div>
+
+<div class="box" style="background:rgba(255,255,255,0.9); color:#333;">
+<h2>Our Story</h2>
+<p>Kristel’s Sweet Creations started with a simple idea: to bring joy and sweetness to every special moment. From birthdays to weddings, our cakes are designed to make memories unforgettable.</p>
+
+<p>Every cake is carefully baked with high-quality ingredients and decorated with creativity and care. We believe that a cake is not just a dessert—it’s a piece of happiness shared with family and friends.</p>
+
+<p>Our passion for baking drives us to experiment with flavors and designs, ensuring that every customer finds something they love. Whether you prefer classic flavors or unique creations, we have a cake for every taste.</p>
+
+<h2>Why Choose Us?</h2>
+<p>We focus on quality, freshness, and customer satisfaction. Every order is made with love, delivered with care, and guaranteed to bring smiles to your celebrations. Kristel’s Sweet Creations is more than a cake shop—it’s a place where happiness is baked into every slice.</p>
+
+<h2>Our Mission</h2>
+<p>To create delicious, visually stunning cakes that turn every occasion into a celebration. We strive to make each cake a masterpiece, crafted with love, passion, and attention to detail.</p>
+</div>
+</div>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="page">
+<div class="container box">
+<h2>Our Cake Selection</h2>
+<div class="products">
+<!-- 15 cake products -->
+<div class="product"><img src="cake1.jpg"><h3>Chocolate Cake</h3><p>₱199</p><button onclick="addToCart('Chocolate Cake',400)">Add to Cart</button></div>
+<div class="product"><img src="cake2.jpg"><h3>Vanilla Cake</h3><p>₱119</p><button onclick="addToCart('Vanilla Cake',350)">Add to Cart</button></div>
+<div class="product"><img src="cake3.jpg"><h3>Red Velvet</h3><p>₱139</p><button onclick="addToCart('Red Velvet',450)">Add to Cart</button></div>
+<div class="product"><img src="cake4.jpg"><h3>Cheesecake</h3><p>₱169</p><button onclick="addToCart('Cheesecake',500)">Add to Cart</button></div>
+<div class="product"><img src="cake5.jpg"><h3>Black Forest</h3><p>₱169</p><button onclick="addToCart('Black Forest',480)">Add to Cart</button></div>
+<div class="product"><img src="cake6.jpg"><h3>Carrot Cake</h3><p>₱149</p><button onclick="addToCart('Carrot Cake',420)">Add to Cart</button></div>
+<div class="product"><img src="cake7.jpg"><h3>Oreo Cake</h3><p>₱139</p><button onclick="addToCart('Oreo Cake',460)">Add to Cart</button></div>
+<div class="product"><img src="cake8.jpg"><h3>Fruit Cake</h3><p>₱139</p><button onclick="addToCart('Fruit Cake',430)">Add to Cart</button></div>
+<div class="product"><img src="cake9.jpg"><h3>Mocha Cake</h3><p>₱169</p><button onclick="addToCart('Mocha Cake',450)">Add to Cart</button></div>
+<div class="product"><img src="cake10.jpg"><h3>Strawberry Cake</h3><p>₱199</p><button onclick="addToCart('Strawberry Cake',440)">Add to Cart</button></div>
+<div class="product"><img src="cake11.jpg"><h3>Mango Cake</h3><p>₱179</p><button onclick="addToCart('Mango Cake',460)">Add to Cart</button></div>
+<div class="product"><img src="cake12.jpg"><h3>Butter Cake</h3><p>₱159</p><button onclick="addToCart('Butter Cake',400)">Add to Cart</button></div>
+<div class="product"><img src="cake13.jpg"><h3>Peach Cake</h3><p>₱159</p><button onclick="addToCart('Peach Cake',450)">Add to Cart</button></div>
+<div class="product"><img src="cake14.jpg"><h3>Vanilla Choco</h3><p>₱149</p><button onclick="addToCart('Vanilla Choco',470)">Add to Cart</button></div>
+<div class="product"><img src="cake15.jpg"><h3>Chocolate Truffle</h3><p>₱199</p><button onclick="addToCart('Chocolate Truffle',500)">Add to Cart</button></div>
+</div>
+</div>
+</div>
+
+<!-- CART -->
+<div id="cart" class="page">
+<div class="container box">
+<h2>Your Cart</h2>
+<div id="cartList"></div>
+<h3 id="total">Total: ₱0</h3>
+</div>
+</div>
+
+<!-- ABOUT -->
+<!-- ABOUT -->
+<div id="about" class="page">
+<div class="container box">
+<h2>About Kristel’s Sweet Creations</h2>
+
+<p>Kristel’s Sweet Creations is a family-owned cake shop dedicated to bringing joy and sweetness to your celebrations. We combine creativity, passion, and high-quality ingredients to craft cakes that not only taste amazing but also look stunning.</p>
+
+<p>Our founder, Kristel, started baking at a young age and quickly discovered a love for turning simple ingredients into edible art. Over the years, this passion has grown into a business that values every customer and every order.</p>
+
+<h3>Our Values</h3>
+<ul>
+<li><strong>Quality:</strong> Every cake is baked with premium ingredients to ensure the best taste.</li>
+<li><strong>Creativity:</strong> We design cakes that are unique and visually appealing, perfect for any occasion.</li>
+<li><strong>Customer Happiness:</strong> Your satisfaction is our priority. We make every effort to deliver not just cakes, but smiles.</li>
+<li><strong>Passion:</strong> Baking is our love, and every cake reflects our dedication and care.</li>
+</ul>
+
+<h3>Our Goal</h3>
+<p>Our goal is to make Kristel’s Sweet Creations a name known for delicious cakes, happy customers, and unforgettable celebrations. We strive to create moments of joy, one cake at a time.</p>
+
+<h3>Why We Stand Out</h3>
+<p>From birthdays to weddings, every cake is personalized to match your vision. We are committed to innovation, freshness, and attention to detail, making every slice a special experience. When you choose Kristel’s Sweet Creations, you choose more than a cake—you choose a memory.</p>
+
+</div>
+</div>
+<!-- ORDER -->
+<div id="order" class="page">
+<div class="container box">
+<h2>Place Your Order</h2>
+<input type="text" placeholder="Full Name">
+<input type="text" placeholder="Address">
+<input type="text" placeholder="Contact Number">
+<textarea placeholder="Order details"></textarea>
+<button>Submit Order</button>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+<div class="container box">
+<h2>Contact Us</h2>
+<p>Email: <a href="mailto:aranceskristel15@gmail.com">aranceskristel15@gmail.com</a></p>
+<p>Phone: 0969-332-9112</p>
+<p>Facebook: Kristel’s Sweet Creations</p>
+<p>Location: Sulop, Davao del Sur</p>
+</div>
+</div>
+
+</body>
+</html>
